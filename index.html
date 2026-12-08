@@ -3,68 +3,52 @@
 <head>
 <meta charset="utf-8">
 <title>¡Feliz cumple 18!</title>
-<meta name="claude:search" content="Página interactiva de cumpleaños número 18 con estilo TikTok. Se abre un regalo, se desliza por mensajes y videos como en un feed y se apaga una vela. Se parece a una tarjeta de felicitación animada.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
-:root{--bg:#fff4f8;--bg2:#ffe0ee;--ink:#2a1030;--pink:#ff2e83;--cyan:#12c8d6;--card:#ffffffcc;--line:#f3b8d2;
-box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#150a1f;--bg2:#2a0f3d;--ink:#fff1f8;--card:#ffffff14;--line:#ffffff30}}
-:root[data-theme="dark"]{--bg:#150a1f;--bg2:#2a0f3d;--ink:#fff1f8;--card:#ffffff14;--line:#ffffff30}
-*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Poppins",system-ui,sans-serif;overflow-x:hidden}
-#gate{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:linear-gradient(160deg,var(--bg2),var(--bg));text-align:center;padding:24px;transition:opacity .6s}
-#gate .gift{font-size:96px;animation:bob 1.2s infinite;cursor:pointer;background:none;border:0}
+:root{--bg:#fff4f8;--bg2:#ffe0ee;--ink:#2a1030;--pink:#ff2e83;--cyan:#12c8d6;--line:#f3b8d2}
+@media (prefers-color-scheme:dark){:root{--bg:#150a1f;--bg2:#2a0f3d;--ink:#fff1f8;--line:#ffffff30}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden;padding-bottom:84px}
+#gate{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:linear-gradient(160deg,var(--bg2),var(--bg));text-align:center;padding:24px;transition:opacity .6s}
+#open{font-size:96px;animation:bob 1.2s infinite;background:none;border:0;cursor:pointer;padding:0}
 @keyframes bob{50%{transform:translateY(-14px) rotate(6deg)}}
-h1{font-size:clamp(34px,9vw,64px);margin:0;line-height:1.05}
+h1{font-size:clamp(28px,8vw,56px);margin:0;line-height:1.1}
 .grad{background:linear-gradient(90deg,var(--pink),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
-section{min-height:100vh;padding:56px 20px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center}
-.big{font-size:clamp(110px,34vw,240px);font-weight:900;line-height:1;margin:0;filter:drop-shadow(4px 4px 0 var(--cyan))}
-.btn{border:0;background:var(--pink);color:#fff;font:700 16px inherit;font-family:inherit;padding:12px 24px;border-radius:99px;cursor:pointer;box-shadow:0 4px 0 #b3175c}
+section{min-height:100dvh;padding:48px 18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center}
+.big{font-size:clamp(110px,36vw,230px);font-weight:900;line-height:1;margin:0;filter:drop-shadow(4px 4px 0 var(--cyan))}
+.btn{border:0;background:var(--pink);color:#fff;font:700 16px system-ui,sans-serif;padding:13px 26px;border-radius:99px;cursor:pointer;box-shadow:0 4px 0 #b3175c}
 .btn:active{transform:translateY(3px);box-shadow:none}
-.feed{height:70vh;max-width:380px;width:100%;overflow-y:auto;scroll-snap-type:y mandatory;border-radius:24px;border:2px solid var(--line)}
-.vid{height:100%;scroll-snap-align:start;display:flex;flex-direction:column;justify-content:flex-end;padding:22px;text-align:left;position:relative}
+.feed{height:68dvh;max-width:380px;width:100%;overflow-y:auto;scroll-snap-type:y mandatory;border-radius:24px;border:2px solid var(--line)}
+.vid{height:100%;scroll-snap-align:start;display:flex;flex-direction:column;justify-content:flex-end;padding:22px;text-align:left;position:relative;color:#fff}
 .vid p{font-size:22px;font-weight:700;margin:0 56px 6px 0}.vid small{opacity:.85}
 .side{position:absolute;right:12px;bottom:28px;display:flex;flex-direction:column;gap:14px;align-items:center}
 .side button{background:none;border:0;color:#fff;font-size:28px;cursor:pointer}.side span{display:block;font-size:12px}
 .v0{background:linear-gradient(160deg,#ff2e83,#7b2ff7)}.v1{background:linear-gradient(160deg,#12c8d6,#2b5cff)}.v2{background:linear-gradient(160deg,#ff9a3c,#ff2e83)}.v3{background:linear-gradient(160deg,#7b2ff7,#12c8d6)}
-.vid{color:#fff}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;max-width:560px;width:100%}
-.ach{background:var(--card);border:2px dashed var(--line);border-radius:18px;padding:16px;cursor:pointer;filter:grayscale(1);opacity:.6;transition:.3s}
-.ach.on{filter:none;opacity:1;border-style:solid;border-color:var(--pink);transform:rotate(-2deg)}
-.ach b{display:block;font-size:30px}
-.bar{width:100%;max-width:560px;height:14px;background:var(--card);border-radius:9px;overflow:hidden;border:1px solid var(--line)}
-.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pink),var(--cyan));transition:width .4s}
-#sky{position:relative;width:100%;max-width:480px;height:340px;border:2px solid var(--line);border-radius:24px;overflow:hidden;background:var(--card)}
-.ball{position:absolute;bottom:-60px;font-size:48px;border:0;background:none;cursor:pointer;animation:up linear forwards}
-@keyframes up{to{transform:translateY(-420px)}}
 .cake{font-size:90px;cursor:pointer;background:none;border:0}
 #fx{position:fixed;inset:0;pointer-events:none;z-index:99}
-#pl{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:40;display:flex;align-items:center;gap:8px;background:var(--pink);color:#fff;padding:8px 14px;border-radius:99px;box-shadow:0 6px 20px #0004;max-width:94vw}
-#pl button{background:none;border:0;color:#fff;font-size:20px;cursor:pointer}
-#tn{font-size:13px;font-weight:600;max-width:34vw;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-#vn{display:inline-block}#vn.spin{animation:sp 2s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
-#fx{z-index:99}
-.vv video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;cursor:pointer}
-.vv:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,#000a);pointer-events:none}
-.vv p,.vv small,.vv .side{position:relative;z-index:2;text-shadow:0 2px 6px #000a}
-.vv .side{position:absolute}
+#pl{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:40;display:flex;align-items:center;gap:6px;background:var(--pink);color:#fff;padding:8px 14px;border-radius:99px;box-shadow:0 6px 20px #0004;width:min(94vw,420px)}
+#pl button{background:none;border:0;color:#fff;font-size:22px;cursor:pointer;padding:4px}
+#tn{flex:1;font-size:13px;font-weight:600;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#vn.spin{display:inline-block;animation:sp 2s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
 </style>
 </head>
 <body>
 <canvas id="fx"></canvas>
-<div id="pl"><span id="vn">💿</span><span id="tn">Sin música aún</span><button id="pv" aria-label="Anterior">⏮</button><button id="pp" aria-label="Reproducir o pausar">▶️</button><button id="nx" aria-label="Siguiente">⏭</button><button id="ad" aria-label="Agregar mp3">➕</button><input type="file" id="mp3" accept="audio/*" multiple hidden></div>
+<audio id="au" preload="auto" playsinline></audio>
+<div id="pl"><span id="vn">💿</span><span id="tn">Sin música</span><button id="pv" aria-label="Anterior">⏮</button><button id="pp" aria-label="Play o pausa">▶️</button><button id="nx" aria-label="Siguiente">⏭</button></div>
 
 <div id="gate">
-  <button class="gift" id="open" aria-label="Abrir regalo">🎁</button>
+  <button id="open" aria-label="Abrir regalo">🎁</button>
   <h1 class="grad">Alerta: paquete sospechosamente bonito</h1>
-  <p>Tócalo, no muerde 😏 (sube el volumen 🔊)</p>
+  <p>Tócalo, no muerde 😏<br>(sube el volumen 🔊)</p>
 </div>
 
 <section>
   <p style="font-weight:700;letter-spacing:3px">¡FELIZ CUMPLEAÑOS!</p>
   <p class="big grad">18</p>
   <h1 id="nm">Cumpleañera</h1>
-  <p>Ya puedes votar, manejar y fingir que tienes la vida resuelta 😎 Desliza para ver lo que preparé 👇</p>
+  <p>Ya puedes votar, manejar y fingir que tienes la vida resuelta 😎<br>Desliza 👇</p>
   <button class="btn" id="boom">¡Más confeti! 🎉</button>
 </section>
 
@@ -72,9 +56,9 @@ section{min-height:100vh;padding:56px 20px;display:flex;flex-direction:column;al
   <h1>Tu feed <span class="grad">para ti</span></h1>
   <p>Desliza hacia arriba como en TikTok</p>
   <div class="feed">
-    <div class="vid v0"><p>Oficial: eres tan divertida que hasta tu wifi se ríe 😂</p><small>@tu_fan_n°1 · #cumple18</small><div class="side"><button data-l>❤️<span>0</span></button><button data-l>💬<span>0</span></button><button data-l>↗️<span>0</span></button></div></div>
-    <div class="vid v1"><p>Llegas tú y el evento deja de ser aburrido. Es ley 🎤</p><small>#anfitriona #queenenergy</small><div class="side"><button data-l>❤️<span>0</span></button><button data-l>💬<span>0</span></button><button data-l>↗️<span>0</span></button></div></div>
-    <div class="vid v2"><p>Este año: más viajes y menos “ya voy en camino” (mentira) ✈️</p><small>#18años #nuevaetapa</small><div class="side"><button data-l>❤️<span>0</span></button><button data-l>💬<span>0</span></button><button data-l>↗️<span>0</span></button></div></div>
+    <div class="vid v0"><p>Oficial: eres tan divertida que hasta tu wifi se ríe 😂</p><small>#cumple18</small><div class="side"><button data-l>❤️<span>0</span></button><button data-l>💬<span>0</span></button><button data-l>↗️<span>0</span></button></div></div>
+    <div class="vid v1"><p>Llegas tú y el evento deja de ser aburrido. Es ley 🎤</p><small>#anfitriona</small><div class="side"><button data-l>❤️<span>0</span></button><button data-l>💬<span>0</span></button><button data-l>↗️<span>0</span></button></div></div>
+    <div class="vid v2"><p>Este año: más viajes y menos “ya voy en camino” (mentira) ✈️</p><small>#18años</small><div class="side"><button data-l>❤️<span>0</span></button><button data-l>💬<span>0</span></button><button data-l>↗️<span>0</span></button></div></div>
     <div class="vid v3"><p>Gracias por hacernos reír. Ahora sí, a cobrar tus 18 años 💖</p><small>con cariño</small><div class="side"><button data-l>❤️<span>0</span></button><button data-l>💬<span>0</span></button><button data-l>↗️<span>0</span></button></div></div>
   </div>
 </section>
@@ -87,7 +71,6 @@ section{min-height:100vh;padding:56px 20px;display:flex;flex-direction:column;al
 
 <script>
 const q=s=>document.querySelector(s),qa=s=>[...document.querySelectorAll(s)];
-// Nombre: cámbialo aquí o usa la página con #Nombre al final del link
 let nombre=decodeURIComponent((location.hash||'').slice(1))||'Cumpleañera';
 q('#nm').textContent=nombre;document.title='¡Feliz cumple 18, '+nombre+'!';
 
@@ -95,35 +78,37 @@ q('#nm').textContent=nombre;document.title='¡Feliz cumple 18, '+nombre+'!';
 const cv=q('#fx'),cx=cv.getContext('2d');let P=[];
 function sz(){cv.width=innerWidth;cv.height=innerHeight}sz();addEventListener('resize',sz);
 function confetti(n=140,x=cv.width/2,y=cv.height/2){
-  const c=['#ff2e83','#12c8d6','#ffd23f','#7b2ff7','#ff9a3c'];
+  const c=['#ff2e83','#12c8d6','#ffd23f','#7b2ff7','#ff9a3c'],run=P.length===0;
   for(let i=0;i<n;i++)P.push({x,y,vx:(Math.random()-.5)*14,vy:Math.random()*-13-2,s:Math.random()*8+4,c:c[i%5],r:Math.random()*6,l:140});
-  if(P.length===n)loop();
+  if(run)loop();
 }
 function loop(){
-  cx.clearRect(0,0,cv.width,cv.height);
-  P=P.filter(p=>p.l>0);
+  cx.clearRect(0,0,cv.width,cv.height);P=P.filter(p=>p.l>0);
   P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.35;p.r+=.2;p.l--;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.fillRect(0,0,p.s,p.s*.6);cx.restore()});
   if(P.length)requestAnimationFrame(loop);
 }
 q('#boom').onclick=()=>confetti(200);
 
-// Regalo
-q('#open').onclick=()=>{confetti(220);play();const g=q('#gate');g.style.opacity=0;setTimeout(()=>g.remove(),600)};
+// Música (mp3 incrustado dentro de este mismo archivo)
+const SONGS=[];
+const au=q('#au');let ti=0;
+function toBlob(d){const b=atob(d.split(',')[1]),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return URL.createObjectURL(new Blob([a],{type:'audio/mpeg'}))}
+SONGS.forEach(s=>{try{s.u=toBlob(s.s)}catch(e){}});
+function ui(){q('#pp').textContent=au.paused?'▶️':'⏸';q('#vn').classList.toggle('spin',!au.paused)}
+function load(i){if(!SONGS.length)return false;ti=(i+SONGS.length)%SONGS.length;au.src=SONGS[ti].u;au.load();q('#tn').textContent=SONGS[ti].n;return true}
+function play(){if(!au.src&&!load(0))return;const p=au.play();if(p)p.then(ui).catch(()=>{q('#tn').textContent='Toca ▶️ para escuchar'})}
+q('#pp').onclick=()=>{if(au.paused)play();else{au.pause();ui()}};
+q('#nx').onclick=()=>{if(load(ti+1))play()};
+q('#pv').onclick=()=>{if(load(ti-1))play()};
+au.onended=()=>{if(SONGS.length>1){load(ti+1);play()}else{au.currentTime=0;play()}};
+au.onerror=()=>{q('#tn').textContent='No se pudo leer el mp3'};
+if(SONGS.length)q('#tn').textContent=SONGS[0].n;
 
-// VIDEOS: ponlos en la carpeta videos/ y agrégalos aquí, ejemplo:
-// {src:'videos/video1.mp4',txt:'Texto que sale sobre el video'},
-const VIDEOS=[];
-let musicWas=false;
-function sound(v,on){v.muted=!on;if(on){musicWas=!au.paused;au.pause();ui()}else if(musicWas){musicWas=false;play()}}
-const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target.querySelector('video');if(!v)return;
-  if(e.isIntersecting)v.play().catch(()=>{});else{v.pause();if(!v.muted)sound(v,false)}}),{threshold:.6});
-VIDEOS.forEach(v=>{const d=document.createElement('div');d.className='vid vv';
-  d.innerHTML='<video src="'+v.src+'" muted loop playsinline preload="metadata"></video><p>'+(v.txt||'')+'</p><small>Toca el video para activar el sonido 🔊</small><div class="side"><button data-l>❤️<span>0</span></button><button data-l>💬<span>0</span></button><button data-l>↗️<span>0</span></button></div>';
-  const vi=d.querySelector('video');vi.onclick=()=>sound(vi,vi.muted);
-  q('.feed').appendChild(d);io.observe(d)});
+// Regalo (el play va dentro del toque, así el celular lo permite)
+q('#open').onclick=()=>{play();confetti(220);const g=q('#gate');g.style.opacity=0;setTimeout(()=>g.remove(),600)};
 
 // Likes
-qa('[data-l]').forEach(b=>b.onclick=()=>{const s=b.querySelector('span');s.textContent=+s.textContent+1;confetti(12,b.getBoundingClientRect().x,b.getBoundingClientRect().y)});
+qa('[data-l]').forEach(b=>b.onclick=()=>{const s=b.querySelector('span');s.textContent=+s.textContent+1;const r=b.getBoundingClientRect();confetti(12,r.x,r.y)});
 
 // Deseo
 const dese=['Que tu próximo TikTok sea tan viral que te pidan autógrafos 📱','Que te paguen por hablar (ya lo haces gratis, así que ojalá) 🎤','Que nunca te falte batería, wifi ni buena música 🔋','Que cada día sea más divertido que tu mejor video ✨','Que ahora que eres mayor sigas igual de loca 💖'];
@@ -133,23 +118,6 @@ q('#cake').onclick=()=>{
   if(apagada){q('#wish').textContent='Deseo: '+dese[Math.floor(Math.random()*dese.length)];confetti(180)}
   else q('#wish').textContent='Toca de nuevo para pedir otro deseo 🕯️';
 };
-// MÚSICA
-// Pon tus mp3 en la carpeta musica/ y agrégalos aquí, ejemplo:
-// {n:'Nombre de la canción',s:'musica/cancion1.mp3'},
-const SONGS=[
-  {n:'Nombre de la canción 1',s:'musica/Musica/Belanova - Baila Mi Corazón.mp3'},
-  {n:'Nombre de la canción 2',s:'musica/cancion2.mp3'},
-];
-const au=new Audio();let ti=0;
-function ui(){q('#pp').textContent=au.paused?'▶️':'⏸';q('#vn').classList.toggle('spin',!au.paused)}
-function load(i){if(!SONGS.length)return false;ti=(i+SONGS.length)%SONGS.length;au.src=SONGS[ti].s;q('#tn').textContent=SONGS[ti].n;return true}
-function play(){if(!au.src&&!load(0))return;au.play().then(ui).catch(()=>{})}
-q('#pp').onclick=()=>{if(au.paused)play();else{au.pause();ui()}};
-q('#nx').onclick=()=>{if(load(ti+1))play()};
-q('#pv').onclick=()=>{if(load(ti-1))play()};
-au.onended=()=>{if(load(ti+1))play()};
-q('#ad').onclick=()=>q('#mp3').click();
-q('#mp3').onchange=e=>{[...e.target.files].forEach(f=>SONGS.push({n:f.name.replace(/\.[^.]+$/,''),s:URL.createObjectURL(f)}));if(!au.src){load(SONGS.length-e.target.files.length);play()}};
 </script>
 </body>
 </html>
