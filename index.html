@@ -136,7 +136,10 @@ q('#cake').onclick=()=>{
 // MÚSICA
 // Pon tus mp3 en la carpeta musica/ y agrégalos aquí, ejemplo:
 // {n:'Nombre de la canción',s:'musica/cancion1.mp3'},
-const SONGS=[{n:'Baila Mi Corazón',s:'musica/cancion1.mp3'},];
+const SONGS=[
+  {n:'Nombre de la canción 1',s:'musica/Musica/Belanova - Baila Mi Corazón.mp3'},
+  {n:'Nombre de la canción 2',s:'musica/cancion2.mp3'},
+];
 const au=new Audio();let ti=0;
 function ui(){q('#pp').textContent=au.paused?'▶️':'⏸';q('#vn').classList.toggle('spin',!au.paused)}
 function load(i){if(!SONGS.length)return false;ti=(i+SONGS.length)%SONGS.length;au.src=SONGS[ti].s;q('#tn').textContent=SONGS[ti].n;return true}
